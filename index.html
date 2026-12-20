@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trade Show Booking Status 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F6F8;--surface:#FFFFFF;--ink:#1B2533;--muted:#5B6576;--line:#DCE1E8;--brand:#1F3A5F;--link:#1F5FBF;--danger:#B42318;
+--booked:#0F766E;--booked-bg:#D7EFE9;--open:#2F7D32;--open-bg:#DDF0DC;--contact:#A15C00;--contact-bg:#FCEBCF;--closed:#5B6576;--closed-bg:#E9EBEF;--new:#7A4A00;--new-bg:#FFE08A}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#12171F;--surface:#1A212C;--ink:#E6EAF0;--muted:#9AA4B4;--line:#2C3543;--brand:#8FB3E0;--link:#8FB8F2;--danger:#F97066;--booked:#5CC8B8;--booked-bg:#123A36;--open:#7BC97F;--open-bg:#1C3A1E;--contact:#F0B35A;--contact-bg:#3E2C10;--closed:#A3ACBA;--closed-bg:#283040;--new:#FFD666;--new-bg:#4A3A10}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#12171F;--surface:#1A212C;--ink:#E6EAF0;--muted:#9AA4B4;--line:#2C3543;--brand:#8FB3E0;--link:#8FB8F2;--danger:#F97066;--booked:#5CC8B8;--booked-bg:#123A36;--open:#7BC97F;--open-bg:#1C3A1E;--contact:#F0B35A;--contact-bg:#3E2C10;--closed:#A3ACBA;--closed-bg:#283040;--new:#FFD666;--new-bg:#4A3A10}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:clamp(24px,4vw,34px);line-height:1.15;margin:0 0 6px;color:var(--brand)}
+h2{font-size:20px;margin:40px 0 12px}
+.sub{color:var(--muted);margin:0 0 18px;max-width:80ch}
+a{color:var(--link)}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+button{font:inherit;cursor:pointer}
+.btn{font-size:14px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--surface);font-weight:600}
+.btn.danger{color:var(--danger);border-color:var(--danger)}
+.topbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 18px}
+.conn{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--closed)} .dot.on{background:var(--open)}
+.bar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin-bottom:10px}
+.tabs,.tcounts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.tab,.tc{text-align:left;border:2px solid transparent;background:var(--surface);border-radius:10px;padding:12px 14px;color:var(--ink)}
+.tc{border:1px solid var(--line);font-size:14px}
+.tab b,.tc b{display:block;font-size:26px;line-height:1.1;color:var(--c,var(--ink))}
+.tab[aria-pressed="true"],.tc[aria-pressed="true"]{border-color:var(--brand)}
+.s-Booked{--c:var(--booked);--cb:var(--booked-bg)}.s-Open{--c:var(--open);--cb:var(--open-bg)}.s-Contact{--c:var(--contact);--cb:var(--contact-bg)}.s-Not{--c:var(--closed);--cb:var(--closed-bg)}.s-Closed{--c:var(--danger);--cb:var(--contact-bg)}
+.urgent{background:var(--surface);border-left:4px solid var(--contact);border-radius:8px;padding:14px 18px;margin-top:22px}
+.urgent h2{margin:0 0 6px;font-size:16px}.urgent ul{margin:0;padding-left:18px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 12px}
+input,select,textarea{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);max-width:100%}
+.filters input{flex:1 1 220px}
+.scroll{overflow-x:auto;background:var(--surface);border-radius:10px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;min-width:1100px}
+table.plain{min-width:600px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:600}
+tr:last-child td{border-bottom:0}
+.chip{display:inline-block;padding:2px 9px;border-radius:999px;font-size:13px;font-weight:600;background:var(--cb);color:var(--c);white-space:nowrap}
+.show{font-weight:600}.meta{color:var(--muted);font-size:13px}.xb{font-size:12px;color:var(--muted);margin-top:6px;max-width:170px}
+.new{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:700;background:var(--new-bg);color:var(--new);vertical-align:2px}
+.ret{font-size:12px;color:var(--muted)}.fit{font-size:13px}.upd{font-size:12px;color:var(--contact);font-weight:600}
+td.last{font-size:14px;min-width:160px;max-width:220px} td.dl{color:var(--contact);font-weight:600}
+.rowbtns{display:flex;flex-direction:column;gap:6px;white-space:nowrap}
+.linkbtn{background:none;border:0;padding:0;color:var(--link);text-decoration:underline;font-size:14px;text-align:left}
+details{margin-top:6px} summary{cursor:pointer;color:var(--link);font-size:13px}
+dl{display:grid;grid-template-columns:110px 1fr;gap:4px 12px;margin:8px 0 0;font-size:14px} dt{color:var(--muted)} dd{margin:0;overflow-wrap:anywhere}
+.tsel{font-size:13px;padding:6px 8px;max-width:190px}
+.tsel[data-v="Booth Booked Done"]{background:var(--booked-bg);color:var(--booked);font-weight:600}
+.tsel[data-v="Payment Pending"]{background:var(--new-bg);color:var(--new);font-weight:600}
+.tsel[data-v="In Discussion with Organizer"]{background:var(--open-bg);color:var(--link);font-weight:600}
+.tsel[data-v="Not a Fit"]{background:var(--closed-bg);color:var(--closed);font-weight:600}
+.mon td{background:var(--bg);font-weight:700;color:var(--brand);padding:8px 12px}
+.empty{padding:20px;color:var(--muted)} ul.f li{margin-bottom:6px}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);padding:0;width:min(760px,calc(100vw - 24px));max-height:calc(100vh - 24px)}
+dialog::backdrop{background:rgba(10,15,25,.5)}
+.dlg{padding:20px 22px} .dlg h2{margin:0 0 4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;margin-top:14px}
+.grid label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+.grid label.full{grid-column:1/-1}
+.grid input,.grid select,.grid textarea{color:var(--ink);font-size:14px}
+.req::after{content:" *";color:var(--danger)}
+.dlgfoot{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:18px;align-items:center}
+.dlgfoot .spacer{flex:1}
+.hint{font-size:13px;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--surface);padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:calc(100vw - 32px);z-index:10}
+.toast.show{opacity:1} .toast.err{background:var(--danger)}
+.loading{padding:40px;text-align:center;color:var(--muted)}
+.refresh{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--link);border-radius:8px;padding:14px 18px;margin:0 0 18px}
+.refresh h3{margin:0 0 4px;font-size:15px}.refresh p{margin:4px 0;font-size:14px}.refresh ul{margin:6px 0 0;padding-left:18px;font-size:14px}
+.refresh.running{border-left-color:var(--contact)}.refresh.failed{border-left-color:var(--danger)}
+.spin{display:inline-block;width:12px;height:12px;border:2px solid var(--line);border-top-color:var(--contact);border-radius:50%;animation:sp 1s linear infinite;vertical-align:-1px;margin-right:6px}
+@keyframes sp{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+.flag{display:inline-block;margin:4px 4px 0 0;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:700}
+.flag.upd{background:var(--open-bg);color:var(--open)}.flag.rev{background:var(--contact-bg);color:var(--contact)}.flag.err{background:var(--closed-bg);color:var(--danger)}
+.chk{font-size:12px;color:var(--muted);margin-top:6px}
+.chg{font-size:13px;margin:4px 0 0;padding-left:16px}
+footer{margin-top:40px;color:var(--muted);font-size:13px}
+@media (max-width:620px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 id="title">Trade Show Booking Status 2027</h1>
+  <p class="sub" id="subtitle">Loading shows…</p>
+
+  <div class="topbar">
+    <button class="btn primary" id="addBtn">+ Add show</button>
+    <button class="btn" id="refreshBtn" title="Re-check every show online and flag changes">↻ Refresh all shows</button>
+    <button class="btn" id="csvBtn">Download CSV</button>
+    <button class="btn" id="xlsBtn">Download Excel</button>
+    <button class="btn" id="setBtn">GitHub settings</button>
+    <span class="conn"><span class="dot" id="dot"></span><span id="connText">View only</span></span>
+  </div>
+
+  <div class="refresh" id="refreshBox" hidden></div>
+  <div class="bar" id="bar" aria-hidden="true"></div>
+  <div class="tabs" id="tabs" role="group" aria-label="Filter by booking status"></div>
+  <div class="urgent" id="upcomingBox" hidden><h2>Coming up</h2><ul id="upcoming"></ul></div>
+
+  <h2>Team status</h2>
+  <p class="sub" style="margin-bottom:10px">Set each show's status in the list below. Click a count to filter.</p>
+  <div class="tcounts" id="tcounts"></div>
+
+  <h2>All shows</h2>
+  <div class="filters">
+    <input id="q" type="search" placeholder="Search shows, venues, competitors" aria-label="Search">
+    <select id="fit" aria-label="Fit"><option value="">Any fit</option><option>Strong</option><option>Good</option><option>Moderate</option><option>Weak</option></select>
+    <select id="grp" aria-label="Group"><option value="">All groups</option></select>
+    <select id="team" aria-label="Team status"><option value="">Any team status</option></select>
+    <select id="hist" aria-label="New or returning"><option value="">New and returning</option><option>New to us</option><option>Attended 2026</option></select>
+    <select id="chk" aria-label="Refresh result"><option value="">Any refresh result</option><option value="upd">Updated in last refresh</option><option value="rev">Needs review</option><option value="err">Check failed</option><option value="never">Not checked yet</option></select>
+    <select id="sort" aria-label="Sort"><option value="date">Sort by date</option><option value="status">Sort by status</option></select>
+  </div>
+  <div class="scroll"><table>
+    <thead><tr><th>Team status</th><th>Status</th><th>Show</th><th>Dates</th><th>Next action</th><th>Last date to book</th><th>Book</th></tr></thead>
+    <tbody id="rows"><tr><td colspan="7" class="loading">Loading shows…</td></tr></tbody>
+  </table></div>
+
+  <div id="extras"></div>
+  <footer id="footer"></footer>
+</div>
+
+<!-- Add / edit show -->
+<dialog id="showDlg" aria-labelledby="showDlgTitle">
+  <form class="dlg" id="showForm" method="dialog">
+    <h2 id="showDlgTitle">Add show</h2>
+    <p class="hint" id="showDlgHint">Saved to the shared data file on GitHub, so everyone sees it.</p>
+    <div class="grid">
+      <label class="full"><span class="req">Show name</span><input name="name" required></label>
+      <label><span class="req">Dates (as shown)</span><input name="dates" required placeholder="Feb 24–26, 2027"></label>
+      <label>Start date (for sorting)<input name="start" type="date"></label>
+      <label class="full">Venue<input name="venue" placeholder="Venue, City, State"></label>
+      <label>Group<input name="group" list="groupList"><datalist id="groupList"></datalist></label>
+      <label>Fit<select name="fit"><option>Strong</option><option>Good</option><option selected>Moderate</option><option>Weak</option></select></label>
+      <label>Booking status<select name="status"></select></label>
+      <label>Team status<select name="team"></select></label>
+      <label>Exhibitor booking opened?<input name="exhibitorBooking" placeholder="Open / Enquiry only / Not open yet"></label>
+      <label>Last date to book<input name="lastDate" placeholder="e.g. Jan 30, 2027 or Not published"></label>
+      <label class="full">Next action<input name="action"></label>
+      <label class="full">Booking link<input name="link" type="url" placeholder="https://"></label>
+      <label>New or returning<select name="history"><option>New to us</option><option>Attended 2026</option></select></label>
+      <label>2026 show attended<input name="attended2026"></label>
+      <label>Size<input name="size"></label>
+      <label>Researched<input name="researched" placeholder="Dec 20, 2026"></label>
+      <label class="full">Audience<textarea name="audience" rows="2"></textarea></label>
+      <label class="full">Cost<textarea name="cost" rows="2"></textarea></label>
+      <label class="full">Booking terms<textarea name="terms" rows="2"></textarea></label>
+      <label class="full">Notes<textarea name="notes" rows="2"></textarea></label>
+      <label class="full">Other sources (one per line: Label | https://link)<textarea name="sources" rows="3"></textarea></label>
+    </div>
+    <div class="dlgfoot">
+      <button type="button" class="btn danger" id="delBtn" hidden>Delete show</button>
+      <span class="spacer"></span>
+      <button type="button" class="btn" id="cancelBtn">Cancel</button>
+      <button type="submit" class="btn primary" id="saveBtn">Save show</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- GitHub settings -->
+<dialog id="setDlg" aria-labelledby="setDlgTitle">
+  <form class="dlg" id="setForm" method="dialog">
+    <h2 id="setDlgTitle">GitHub settings</h2>
+    <p class="hint" id="setMsg">Needed only for people who add or change shows. Viewing works without it. The token is stored only in this browser.</p>
+    <div class="grid">
+      <label>Repository owner<input name="owner" required placeholder="your-github-username"></label>
+      <label>Repository name<input name="repo" required placeholder="trade-shows"></label>
+      <label>Branch<input name="branch" required value="main"></label>
+      <label>Data file path<input name="path" required value="data/shows.json"></label>
+      <label class="full">Your name (shown in the change history)<input name="who" placeholder="e.g. Priya"></label>
+      <label class="full">Personal access token (fine-grained, Contents: read &amp; write on this repo only)<input name="token" type="password" autocomplete="off" placeholder="github_pat_…"></label>
+    </div>
+    <div class="dlgfoot">
+      <button type="button" class="btn danger" id="forgetBtn">Remove token</button>
+      <span class="spacer"></span>
+      <button type="button" class="btn" id="setCancel">Cancel</button>
+      <button type="submit" class="btn primary">Save and connect</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* ---------- config (stored only in this browser) ---------- */
+const CFG_KEY="tradeShowGitHubConfig";
+function guessRepo(){
+  const h=location.hostname;
+  if(h.endsWith(".github.io")){const owner=h.split(".")[0];const seg=location.pathname.split("/").filter(Boolean)[0];return {owner,repo:seg&&!seg.endsWith(".html")?seg:h};}
+  return {owner:"",repo:""};
+}
+let cfg=Object.assign({branch:"main",path:"data/shows.json",token:"",who:""},guessRepo());
+try{Object.assign(cfg,JSON.parse(localStorage.getItem(CFG_KEY)||"{}"))}catch(e){}
+const saveCfg=()=>{try{localStorage.setItem(CFG_KEY,JSON.stringify(cfg))}catch(e){}};
+const canEdit=()=>!!(cfg.token&&cfg.owner&&cfg.repo);
+
+/* ---------- helpers ---------- */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl=u=>/^https?:\/\//i.test(String(u||"").trim())?String(u).trim():"";
+const cls=s=>"s-"+String(s||"").split(" ")[0];
+function toast(msg,err){const t=$("toast");t.textContent=msg;t.className="toast show"+(err?" err":"");clearTimeout(t._h);t._h=setTimeout(()=>t.className="toast",err?6000:2500);}
+function b64enc(str){const b=new TextEncoder().encode(str);let s="";for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(s);}
+function b64dec(b64){return new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g,"")),c=>c.charCodeAt(0)));}
+const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,50)||"show";
+
+/* ---------- GitHub API ---------- */
+async function gh(method,body){
+  const url=`https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${cfg.path.split("/").map(encodeURIComponent).join("/")}`+(method==="GET"?`?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`:"");
+  const r=await fetch(url,{method,headers:{"Accept":"application/vnd.github+json","Authorization":"Bearer "+cfg.token,"X-GitHub-Api-Version":"2022-11-28"},body:body?JSON.stringify(body):undefined,cache:"no-store"});
+  if(!r.ok){const e=new Error((await r.json().catch(()=>({}))).message||r.statusText);e.status=r.status;throw e;}
+  return r.json();
+}
+function ghError(e){
+  if(e.status===401)return "GitHub rejected the token. Check it in GitHub settings.";
+  if(e.status===403)return "The token can't write to this repo. Give it Contents: Read and write.";
+  if(e.status===404)return "Repo or data file not found. Check owner, repo, branch and path.";
+  return "Couldn't reach GitHub: "+e.message;
+}
+/* Always re-read the latest file, apply the change, then write. Retries if someone else saved first. */
+async function commit(message,change){
+  if(!canEdit()){openSettings("Connect to GitHub to save changes.");return false;}
+  for(let attempt=0;attempt<3;attempt++){
+    try{
+      const cur=await gh("GET");
+      const fresh=JSON.parse(b64dec(cur.content));
+      change(fresh);
+      fresh.updated=new Date().toISOString().slice(0,10);
+      await gh("PUT",{message:message+(cfg.who?` (by ${cfg.who})`:""),content:b64enc(JSON.stringify(fresh,null,2)+"\n"),sha:cur.sha,branch:cfg.branch});
+      DB=fresh;render();toast("Saved to GitHub");return true;
+    }catch(e){
+      if((e.status===409||e.status===422)&&attempt<2)continue;
+      toast(ghError(e),true);return false;
+    }
+  }
+}
+
+/* ---------- data ---------- */
+let DB=null,status="";
+async function load(){
+  if(canEdit()){
+    try{const cur=await gh("GET");DB=JSON.parse(b64dec(cur.content));setConn(true);render();watchRun(null,true);return;}
+    catch(e){toast(ghError(e),true);setConn(false);}
+  }else setConn(false);
+  const tries=[];
+  if(cfg.owner&&cfg.repo)tries.push(`https://raw.githubusercontent.com/${cfg.owner}/${cfg.repo}/${cfg.branch}/${cfg.path}?t=${Date.now()}`);
+  tries.push("./"+cfg.path.replace(/^docs\//,"")+"?t="+Date.now());
+  try{let r=null;for(const u of tries){try{r=await fetch(u,{cache:"no-store"});if(r.ok)break;}catch(e){r=null}}if(!r||!r.ok)throw new Error(r?r.status:"network");DB=await r.json();render();}
+  catch(e){$("rows").innerHTML=`<tr><td colspan="7" class="empty">Couldn't load the show list (${esc(e.message)}). Check that ${esc(cfg.path)} exists next to this page.</td></tr>`;}
+}
+function setConn(on){$("dot").className="dot"+(on?" on":"");$("connText").textContent=on?`Editing as ${cfg.who||cfg.owner} · ${cfg.owner}/${cfg.repo}`:"View only · connect GitHub to edit";}
+
+/* ---------- render ---------- */
+const ORDER=()=>DB.bookingStatuses||["Booked","Open now","Contact organiser","Not open yet","Closed"];
+const TEAM=()=>DB.teamStatuses||["Booth Booked Done","Payment Pending","In Discussion with Organizer","Not a Fit"];
+function render(){
+  const S=DB.shows||[];
+  $("title").textContent=DB.title||"Trade Shows";document.title=DB.title||"Trade Shows";
+  $("subtitle").textContent=`${S.length} shows. Last updated ${DB.updated||"—"}. Confirm details on each booking link before paying.`;
+  const O=ORDER();
+  $("bar").innerHTML=O.map(o=>`<span class="${cls(o)}" style="flex:${S.filter(s=>s.status===o).length};background:var(--c)"></span>`).join("");
+  $("tabs").innerHTML=`<button class="tab" aria-pressed="${!status}" data-s=""><b>${S.length}</b>All shows</button>`+O.map(o=>`<button class="tab ${cls(o)}" aria-pressed="${status===o}" data-s="${esc(o)}"><b>${S.filter(s=>s.status===o).length}</b>${esc(o)}</button>`).join("");
+  const up=DB.upcoming||[];$("upcomingBox").hidden=!up.length;$("upcoming").innerHTML=up.map(u=>`<li><b>${esc(u.date)}:</b> ${esc(u.text)}</li>`).join("");
+  // filters
+  const keep=(id,opts,first)=>{const el=$(id),v=el.value;el.innerHTML=first+opts;el.value=v;};
+  const groups=[...new Set(S.map(s=>s.group).filter(Boolean))].sort();
+  keep("grp",groups.map(g=>`<option>${esc(g)}</option>`).join(""),'<option value="">All groups</option>');
+  keep("team",TEAM().map(t=>`<option>${esc(t)}</option>`).join("")+'<option value="__none">Not set</option>','<option value="">Any team status</option>');
+  $("groupList").innerHTML=groups.map(g=>`<option value="${esc(g)}">`).join("");
+  counts();draw();extras();refreshSummary();
+}
+function counts(){
+  const S=DB.shows,c={};S.forEach(s=>{const v=s.team||"Not set";c[v]=(c[v]||0)+1});const cur=$("team").value;
+  $("tcounts").innerHTML=[...TEAM(),"Not set"].map(k=>{const key=k==="Not set"?"__none":k;return `<button class="tc" aria-pressed="${cur===key}" data-k="${esc(key)}"><b>${c[k]||0}</b>${esc(k)}</button>`}).join("");
+}
+function row(s){
+  const other=(s.sources||[]).filter(x=>safeUrl(x.url)).map(x=>`<a href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener">${esc(x.label||x.url)}</a>`).join(", ");
+  const dd=[["Group",s.group],["Size",s.size],["Audience",s.audience],["Cost",s.cost],["Booking terms",s.terms],["Notes",s.notes],["Researched",s.researched]].filter(([,v])=>v).map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join("");
+  const link=safeUrl(s.link);
+  const dl=/^(~?\s?(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)|~?Late|~?Early)/.test(s.lastDate||"");
+  return `<tr>
+  <td><select class="tsel" data-id="${esc(s.id)}" data-v="${esc(s.team||"")}" aria-label="Team status for ${esc(s.name)}"><option value="">Set status…</option>${TEAM().map(t=>`<option${s.team===t?" selected":""}>${esc(t)}</option>`).join("")}</select></td>
+  <td><span class="chip ${cls(s.status)}">${esc(s.status)}</span>${s.exhibitorBooking?`<div class="xb">${esc(s.exhibitorBooking)}</div>`:""}${flags(s)}</td>
+  <td><div class="show">${esc(s.name)}${s.history==="New to us"?'<span class="new">New to us</span>':""}</div>${s.attended2026?`<div class="ret">Attended: ${esc(s.attended2026)}</div>`:""}<div class="meta">${esc(s.venue)}</div>
+    <div class="fit">${esc(s.fit||"")}${s.fit?" fit":""}${s.sheetUpdate?' <span class="upd">· Spreadsheet needs update</span>':""}</div>
+    <details><summary>Details</summary><dl>${dd}${other?`<dt>Sources</dt><dd>${other}</dd>`:""}</dl></details></td>
+  <td>${esc(s.dates)}</td><td>${esc(s.action)}${checkLine(s)}</td>
+  <td class="last${dl?" dl":""}">${esc(s.lastDate)}</td>
+  <td><div class="rowbtns">${link?`<a href="${esc(link)}" target="_blank" rel="noopener">Open link</a>`:""}<button class="linkbtn" data-edit="${esc(s.id)}">Edit</button><button class="linkbtn" data-check="${esc(s.id)}" title="Re-check this show online">Check</button></div></td></tr>`;
+}
+function draw(){
+  const ck=$("chk").value,q=$("q").value.toLowerCase(),f=$("fit").value,g=$("grp").value,h=$("hist").value,tm=$("team").value,so=$("sort").value,O=ORDER();
+  let L=DB.shows.filter(s=>(!status||s.status===status)&&(!f||s.fit===f)&&(!g||s.group===g)&&(!h||s.history===h)&&(!tm||(tm==="__none"?!s.team:s.team===tm))&&(!ck||flagOf(s)[ck])&&(!q||JSON.stringify(s).toLowerCase().includes(q)));
+  const dk=s=>s.start||"9999";
+  L.sort(so==="date"?(a,b)=>dk(a).localeCompare(dk(b))||a.name.localeCompare(b.name):(a,b)=>O.indexOf(a.status)-O.indexOf(b.status)||dk(a).localeCompare(dk(b)));
+  let last=null;
+  $("rows").innerHTML=L.length?L.map(s=>{const m=s.start?new Date(s.start+"T00:00").toLocaleString("en",{month:"long",year:"numeric"}):"Dates not announced";const hd=(so==="date"&&m!==last)?`<tr class="mon"><td colspan="7">${esc(m)}</td></tr>`:"";last=m;return hd+row(s);}).join(""):`<tr><td colspan="7" class="empty">No shows match these filters. Clear the search or pick another status.</td></tr>`;
+}
+function tbl(rows){if(!rows||!rows.length)return"";const cols=Object.keys(rows[0]);return `<div class="scroll"><table class="plain"><thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${cols.map(c=>`<td>${esc(r[c])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;}
+function extras(){
+  const x=DB.extras||{},li=a=>`<ul class="f">${a.map(v=>`<li>${esc(v)}</li>`).join("")}</ul>`;let h="";
+  if(x.missing?.length)h+=`<h2>Attended in 2026 but not in this list</h2>${li(x.missing.map(m=>`${m.show}: ${m.note}`))}`;
+  if(x.findings?.length)h+=`<h2>Key findings (Oct 15 research)</h2>${li(x.findings)}`;
+  if(x.deadlines?.length)h+=`<h2>Deadlines from the Oct 15 research</h2>${tbl(x.deadlines)}`;
+  if(x.corrections?.length)h+=`<h2>Date and venue corrections</h2>${tbl(x.corrections)}`;
+  if(x.competitors?.length)h+=`<h2>Competitor sightings</h2>${tbl(x.competitors)}`;
+  if(x.notVerified?.length)h+=`<h2>Not verified</h2>${li(x.notVerified)}`;
+  $("extras").innerHTML=h;$("footer").textContent=`Prepared for the PriceEasy trade show team. Data file last updated ${DB.updated||"—"}.`;
+}
+
+/* ---------- events ---------- */
+$("tabs").onclick=e=>{const b=e.target.closest(".tab");if(!b)return;status=b.dataset.s;render();};
+$("tcounts").onclick=e=>{const b=e.target.closest(".tc");if(!b)return;const sel=$("team");sel.value=sel.value===b.dataset.k?"":b.dataset.k;counts();draw();};
+["q","fit","grp","hist","chk","sort"].forEach(id=>$(id).addEventListener("input",draw));
+$("team").addEventListener("input",()=>{counts();draw();});
+$("rows").addEventListener("change",async e=>{
+  const t=e.target.closest(".tsel");if(!t)return;
+  const s=DB.shows.find(x=>x.id===t.dataset.id),old=s.team||"",v=t.value;
+  if(!canEdit()){t.value=old;openSettings("Connect to GitHub to save team status changes.");return;}
+  t.disabled=true;t.dataset.v=v;
+  const ok=await commit(`Team status: ${s.name} → ${v||"Not set"}`,d=>{const x=d.shows.find(y=>y.id===s.id);if(!x)throw Object.assign(new Error("That show was removed by someone else."),{status:0});x.team=v;});
+  if(!ok){t.value=old;t.dataset.v=old;t.disabled=false;}
+});
+$("rows").addEventListener("click",e=>{const b=e.target.closest("[data-edit]");if(b)openShow(b.dataset.edit);});
+
+/* ---------- add / edit dialog ---------- */
+const F=$("showForm");let editing=null;
+function openShow(id){
+  if(!canEdit()){openSettings("Connect to GitHub to add or edit shows.");return;}
+  editing=id?DB.shows.find(s=>s.id===id):null;
+  F.reset();
+  F.status.innerHTML=ORDER().map(o=>`<option>${esc(o)}</option>`).join("");
+  F.team.innerHTML='<option value="">Not set</option>'+TEAM().map(t=>`<option>${esc(t)}</option>`).join("");
+  const s=editing||{status:"Contact organiser",fit:"Moderate",history:"New to us",researched:new Date().toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})};
+  ["name","dates","start","venue","group","fit","status","team","exhibitorBooking","lastDate","action","link","history","attended2026","size","researched","audience","cost","terms","notes"].forEach(k=>{if(F[k])F[k].value=s[k]??"";});
+  F.sources.value=(s.sources||[]).map(x=>`${x.label} | ${x.url}`).join("\n");
+  $("showDlgTitle").textContent=editing?"Edit show":"Add show";
+  $("delBtn").hidden=!editing;$("showDlg").showModal();F.name.focus();
+}
+$("addBtn").onclick=()=>openShow(null);
+$("cancelBtn").onclick=()=>$("showDlg").close();
+F.addEventListener("submit",async e=>{
+  e.preventDefault();
+  const v=k=>(F[k].value||"").trim();
+  if(v("link")&&!safeUrl(v("link"))){toast("The booking link must start with https://",true);return;}
+  const obj={name:v("name"),dates:v("dates"),start:v("start"),venue:v("venue"),group:v("group"),fit:v("fit"),status:v("status"),team:v("team"),
+    exhibitorBooking:v("exhibitorBooking"),lastDate:v("lastDate"),action:v("action"),link:v("link"),history:v("history"),attended2026:v("attended2026"),
+    size:v("size"),researched:v("researched"),audience:v("audience"),cost:v("cost"),terms:v("terms"),notes:v("notes"),
+    sources:F.sources.value.split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{const i=l.lastIndexOf("|");return i>-1?{label:l.slice(0,i).trim(),url:l.slice(i+1).trim()}:{label:l,url:l}}).filter(x=>safeUrl(x.url))};
+  $("saveBtn").disabled=true;$("saveBtn").textContent="Saving…";
+  let ok;
+  if(editing){const id=editing.id;ok=await commit(`Edit show: ${obj.name}`,d=>{const i=d.shows.findIndex(s=>s.id===id);if(i<0)throw Object.assign(new Error("That show was removed by someone else."),{status:0});d.shows[i]=Object.assign({},d.shows[i],obj,{id});});}
+  else{obj.id=slug(obj.name)+"-"+Math.random().toString(36).slice(2,6);obj.sheetUpdate=false;ok=await commit(`Add show: ${obj.name}`,d=>{d.shows.push(obj);});}
+  $("saveBtn").disabled=false;$("saveBtn").textContent="Save show";
+  if(ok)$("showDlg").close();
+});
+$("delBtn").onclick=async()=>{
+  if(!editing||!confirm(`Delete "${editing.name}" from the shared list? You can restore it from the GitHub history if needed.`))return;
+  const id=editing.id,name=editing.name;
+  if(await commit(`Delete show: ${name}`,d=>{d.shows=d.shows.filter(s=>s.id!==id);}))$("showDlg").close();
+};
+
+/* ---------- settings dialog ---------- */
+const SF=$("setForm");
+function openSettings(msg){
+  $("setMsg").textContent=msg||"Needed only for people who add or change shows. Viewing works without it. The token is stored only in this browser.";
+  ["owner","repo","branch","path","who","token"].forEach(k=>SF[k].value=cfg[k]||"");
+  $("setDlg").showModal();
+}
+$("setBtn").onclick=()=>openSettings();
+$("setCancel").onclick=()=>$("setDlg").close();
+SF.addEventListener("submit",async e=>{
+  e.preventDefault();
+  ["owner","repo","branch","path","who","token"].forEach(k=>cfg[k]=SF[k].value.trim());
+  saveCfg();
+  try{const cur=await gh("GET");DB=JSON.parse(b64dec(cur.content));setConn(true);render();$("setDlg").close();toast("Connected. You can now add and edit shows.");}
+  catch(err){setConn(false);toast(ghError(err),true);}
+});
+$("forgetBtn").onclick=()=>{cfg.token="";saveCfg();SF.token.value="";setConn(false);toast("Token removed from this browser");};
+
+/* ---------- refresh (GitHub Actions + Claude web search) ---------- */
+const WORKFLOW="refresh.yml";
+const latestId=()=>DB.refreshLog?.id;
+function flagOf(s){
+  const inLast=!!(s.refreshId&&s.refreshId===latestId());
+  return {upd:!!(inLast&&s.lastRefreshChanges?.length),rev:!!(inLast&&s.checkConfidence==="low"&&!s.checkError),err:!!(inLast&&s.checkError),never:!s.lastChecked};
+}
+function flags(s){const f=flagOf(s);return (f.upd?'<span class="flag upd">Updated</span>':"")+(f.rev?'<span class="flag rev">Needs review</span>':"")+(f.err?'<span class="flag err">Check failed</span>':"");}
+const FIELD_NAMES={dates:"Dates",start:"Start date",venue:"Venue",status:"Booking status",exhibitorBooking:"Exhibitor booking",lastDate:"Last date to book",link:"Booking link",cost:"Cost",terms:"Booking terms",size:"Size",audience:"Audience"};
+function checkLine(s){
+  if(!s.lastChecked)return "";
+  const ch=flagOf(s).upd?`<ul class="chg">${s.lastRefreshChanges.map(c=>`<li>${esc(FIELD_NAMES[c.field]||c.field)}: <s>${esc(c.old||"—")}</s> → ${esc(c.new)}</li>`).join("")}</ul>`:"";
+  const src=(s.checkSources||[]).filter(safeUrl).slice(0,3).map((u,i)=>`<a href="${esc(u)}" target="_blank" rel="noopener">source ${i+1}</a>`).join(" · ");
+  const note=s.checkError?"Couldn't check: "+s.checkError:(s.checkNote||"");
+  return `<div class="chk">Checked ${esc(s.lastChecked)}${s.checkConfidence&&!s.checkError?` · ${esc(s.checkConfidence)} confidence`:""}${note?": "+esc(note):""}${src?" · "+src:""}</div>${ch}`;
+}
+let running=null;
+function refreshSummary(){
+  if(running)return;
+  const L=DB.refreshLog,box=$("refreshBox");
+  if(!L){box.hidden=true;return;}
+  const when=new Date(L.ranAt).toLocaleString("en",{dateStyle:"medium",timeStyle:"short"});
+  const li=(arr,lbl)=>arr?.length?`<li><b>${lbl} (${arr.length}):</b> ${arr.map(x=>esc(x.name?`${x.name} – ${x.fields.map(f=>FIELD_NAMES[f]||f).join(", ")}`:x)).join("; ")}</li>`:"";
+  box.className="refresh"+(L.failed?.length&&!L.checked?" failed":"");box.hidden=false;
+  box.innerHTML=`<h3>Last refresh: ${esc(when)} · ${esc(L.scope)}</h3><p>${L.checked} checked, ${L.changed.length} updated, ${L.review.length} need review, ${L.failed.length} failed${L.estCostUSD!=null?` · est. cost $${esc(L.estCostUSD)}`:""}. Use the "Any refresh result" filter to see them.</p><ul>${li(L.changed,"Updated")}${li(L.review,"Needs review")}${li(L.failed,"Failed")}</ul>`;
+}
+async function ghApi(path,opt={}){
+  const r=await fetch(`https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}${path}`,{...opt,headers:{"Accept":"application/vnd.github+json","Authorization":"Bearer "+cfg.token,"X-GitHub-Api-Version":"2022-11-28",...(opt.body?{"Content-Type":"application/json"}:{})},cache:"no-store"});
+  if(!r.ok){const e=new Error((await r.json().catch(()=>({}))).message||r.statusText);e.status=r.status;throw e;}
+  return r.status===204?null:r.json();
+}
+function runError(e){
+  if(e.status===404)return "Refresh job not found. Upload .github/workflows/refresh.yml to the repo (see README).";
+  if(e.status===403)return "Your token can't start the refresh. Give it Actions: Read and write.";
+  return ghError(e);
+}
+async function startRefresh(ids,label){
+  if(!canEdit()){openSettings("Connect to GitHub to run a refresh.");return;}
+  if(running){toast("A refresh is already running.");return;}
+  const n=ids==="all"?DB.shows.length:1;
+  const est=ids==="all"?`About ${Math.max(5,Math.ceil(n/4))} minutes and roughly $${Math.round(n*0.12)}–${Math.round(n*0.25)} of Claude API usage.`:"About 1 minute and a few cents of Claude API usage.";
+  if(!confirm(`Check ${label} online now?\n\n${est}\nYour team status, notes and next actions are never changed.`))return;
+  const since=new Date(Date.now()-10000).toISOString().slice(0,19);
+  try{await ghApi(`/actions/workflows/${WORKFLOW}/dispatches`,{method:"POST",body:JSON.stringify({ref:cfg.branch,inputs:{show_ids:ids}})});}
+  catch(e){toast(runError(e),true);return;}
+  toast("Refresh started");
+  watchRun(since,false,label);
+}
+function showRunning(run,label){
+  const box=$("refreshBox");box.hidden=false;box.className="refresh running";
+  box.innerHTML=`<h3><span class="spin" aria-hidden="true"></span>Refresh running${label?" – "+esc(label):""}</h3><p>Checking shows online with Claude${run?`, started ${esc(new Date(run.created_at).toLocaleTimeString())}`:""}. You can keep working or close this page; results appear here when it finishes.${run?` <a href="${esc(run.html_url)}" target="_blank" rel="noopener">View progress on GitHub</a>`:""}</p>`;
+  $("refreshBtn").disabled=true;
+}
+async function watchRun(since,quiet,label){
+  if(!canEdit())return;
+  let waits=0;
+  if(since){running={pending:true};showRunning(null,label);}
+  const done=()=>{running=null;$("refreshBtn").disabled=false;};
+  const tick=async()=>{
+    let run;
+    try{const r=await ghApi(`/actions/workflows/${WORKFLOW}/runs?branch=${encodeURIComponent(cfg.branch)}&per_page=5`);
+      run=(r.workflow_runs||[]).find(x=>!since||x.created_at.slice(0,19)>=since);}
+    catch(e){if(!quiet)toast(runError(e),true);done();refreshSummary();return;}
+    if(!run){
+      if(since&&waits++<20){setTimeout(tick,3000);return;}
+      done();refreshSummary();if(since)toast("The refresh didn't start. Check the Actions tab on GitHub.",true);return;
+    }
+    if(run.status!=="completed"){running=run;showRunning(run,label);setTimeout(tick,15000);return;}
+    const watching=!!running||!!since;done();
+    if(!watching)return;
+    if(run.conclusion==="success"){
+      try{const cur=await gh("GET");DB=JSON.parse(b64dec(cur.content));}catch(e){}
+      render();toast("Refresh finished");
+    }else{
+      const box=$("refreshBox");box.hidden=false;box.className="refresh failed";
+      box.innerHTML=`<h3>Refresh didn't finish (${esc(run.conclusion||"stopped")})</h3><p>No show details were changed. The most common cause is a missing ANTHROPIC_API_KEY secret or no API credit. <a href="${esc(run.html_url)}" target="_blank" rel="noopener">See what happened on GitHub</a></p>`;
+    }
+  };
+  tick();
+}
+$("refreshBtn").onclick=()=>startRefresh("all","all shows");
+$("rows").addEventListener("click",e=>{const b=e.target.closest("[data-check]");if(!b)return;const s=DB.shows.find(x=>x.id===b.dataset.check);if(s)startRefresh(s.id,s.name);});
+
+/* ---------- downloads ---------- */
+const COLS=[["Team status","team"],["Month",s=>s.start?new Date(s.start+"T00:00").toLocaleString("en",{month:"short",year:"numeric"}):"TBA"],["Booking status","status"],["Exhibitor booking opened?","exhibitorBooking"],["Last date to book","lastDate"],["New or returning","history"],["2026 show attended","attended2026"],["Next action","action"],["Show","name"],["Dates","dates"],["Start date","start"],["Venue","venue"],["Group","group"],["Fit","fit"],["Size","size"],["Audience","audience"],["Cost","cost"],["Booking terms","terms"],["Notes","notes"],["Booking link","link"],["Other sources",s=>(s.sources||[]).map(x=>`${x.label}: ${x.url}`).join("\n")],["Researched","researched"]];
+const tableRows=()=>[...DB.shows].sort((a,b)=>(a.start||"9999").localeCompare(b.start||"9999")).map(s=>COLS.map(([,k])=>typeof k==="function"?k(s):(s[k]??"")));
+$("csvBtn").onclick=()=>{
+  const rows=[COLS.map(c=>c[0]),...tableRows()];
+  const csv="\ufeff"+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\r\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="Trade_Shows_2027.csv";a.click();
+};
+$("xlsBtn").onclick=()=>{
+  const go=()=>{const ws=XLSX.utils.aoa_to_sheet([COLS.map(c=>c[0]),...tableRows()]);ws["!cols"]=COLS.map((c,i)=>({wch:[22,10,16,28,30,15,24,36,34,24,12,30,24,10,24,36,36,36,36,40,40,13][i]||20}));ws["!autofilter"]={ref:ws["!ref"]};const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"All Shows");XLSX.writeFile(wb,"Trade_Shows_2027.xlsx");};
+  if(window.XLSX)return go();
+  const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";sc.onload=go;sc.onerror=()=>toast("Couldn't load the Excel library. Use Download CSV instead.",true);document.head.appendChild(sc);
+};
+
+load();
+</script>
+</body>
+</html>
